@@ -1,0 +1,33 @@
+html,body { background:#000; color:#fafbf9; margin:0 }
+#basic { position:fixed; top:0; left:0; right:0; bottom:0; z-index:8; display:flex;
+  flex-direction:column; background:black; font:16px/1.5 -apple-system,"PingFang SC",sans-serif;
+  padding:8px 14px 14px; padding-bottom:max(14px,env(safe-area-inset-bottom)); color:#fafbf9 }
+#basic * {box-sizing:border-box}
+#basic .reading { flex:1; overflow:hidden; min-height:0; padding:5vh 7vw 0;
+  font-size:48px; font-size:clamp(26px,5.8vw,64px); line-height:1.55; font-weight:600;
+  overflow-wrap:break-word; word-break:break-word; white-space:pre-wrap; -webkit-mask-image:linear-gradient(black 90%,transparent); mask-image:linear-gradient(black 90%,transparent) }
+#basic .paper {margin:0; transform:translateY(0); transform-origin:top left}
+@keyframes linewalk {to{transform:translateY(calc(1.55em - 100%))}}
+#basic .still {overflow-y:auto; -webkit-overflow-scrolling:touch}
+#basic .markline {border-left:4px solid #86e1bc;padding-left:16px}
+#basic .rest {color:#b1bbb7;font-weight:400;font-size:18px;white-space:normal;margin-top:15px}
+#basic .bottom {max-width:1040px;width:100%;margin:0 auto;flex-shrink:0}
+#basic nav,#basic .keys {display:flex;align-items:center;flex-wrap:wrap}
+#basic nav {color:#aab5ae;font-size:14px;padding:6px 0}
+#basic nav span {flex:1;min-width:8em}
+#basic button,#basic a {font:inherit;text-decoration:none;color:#eef7f3;
+  display:inline-block;border:1px solid #303733;border-radius:10px;background:#171b19;
+  padding:10px 13px;margin:3px;white-space:nowrap;cursor:pointer;min-height:44px}
+#basic button {font-weight:550;flex:1;padding:11px 6px}
+#basic button:disabled {opacity:.35}
+#basic nav a {border:0;color:#c3f7df;background:none}
+#basic .go {background:#88e3be;color:#082a20;border-color:#88e3be;flex:1.35}
+#basic .history {width:100%;max-width:720px;overflow:auto;margin:0 auto}
+#basic .history button {display:block;white-space:normal;text-align:left;width:98%;margin:8px 0;padding:16px;overflow-wrap:anywhere}
+#basic small {display:block;color:#a5b3ad;font-weight:normal;margin-top:6px}
+#basic h1 {font-size:22px;font-weight:600;margin:16px 0;}
+@media(max-width:580px){#basic{padding:5px;font-size:14px}#basic button{padding:10px 4px;margin:2px}#basic nav a{padding:9px 6px}}
+#basic .reading.slide {padding:5vh 5vw 0;mask-image:none;-webkit-mask-image:none;line-break:anywhere;word-break:break-all;tab-size:1}
+#basic .slide .paper {transform:none;animation:none}
+#basic nav button {flex:none;min-width:44px;padding:7px 10px}
+@media(max-width:600px){#basic nav{font-size:13px}#basic .keys button{font-size:13px}#basic nav button{padding:5px}}

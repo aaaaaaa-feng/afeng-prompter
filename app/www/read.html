@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>阿峰提词器 · 提词屏</title>
+<style>__CSS__
+__PLAIN__</style>
+<noscript><meta http-equiv="refresh" content="4;url=/simple"></noscript>
+
+</head>
+<body data-role="reader">
+__BASIC__
+<div id="gate" hidden><span id="error"></span></div>
+<div id="studio" hidden>
+  <div id="stage">
+    <div id="column"><div id="script"></div><div id="cue"></div></div>
+    <div id="empty" hidden><h1><i class="mark"></i>已就绪</h1><p>在 Mac 编辑台点「推送上屏」</p></div>
+  </div>
+  <div id="count" hidden></div>
+  <div id="dock">
+    <div class="group bar">
+      <span id="link" class="link">连接中</span><b id="state"></b><span id="num"></span><span class="spacer"></span>
+      <a href="/shelf" class="shelf">稿库</a><button id="full">全屏</button><button id="settings">调节</button>
+      <button id="hide">隐藏</button><button id="lock">锁定</button>
+    </div>
+    <div id="transport"></div>
+  </div>
+  <a id="offline" hidden href="/simple">正在重连 · 打开简洁版</a><button id="unlock" hidden>长按解锁</button>
+  <div id="controls" class="shade" hidden>
+    <section class="sheet">
+      <div class="group"><h2>提词设置</h2><button data-close>完成</button></div>
+      <div id="tuning"></div><div id="display"></div>
+      <div class="group"><button id="mirror">镜像</button><button id="reset">恢复排版</button><button id="wake">保持亮屏</button></div>
+      <p id="tips"></p><p><a href="/simple">切换到简洁版</a></p>
+      <details><summary>键盘与触控</summary><div id="shortcuts"></div></details>
+    </section>
+  </div>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script nonce="__NONCE__">
+// This small fallback still runs if the full client cannot be parsed.
+setTimeout(function(){
+  if(!document.getElementById('basic').hidden && navigator.onLine!==false) location.replace('/simple');
+},6000);
+window.afengInitial=__FIRST__;
+</script>
+<script nonce="__NONCE__">__JS__</script>
+</body></html>

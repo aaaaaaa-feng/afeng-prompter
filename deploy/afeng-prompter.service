@@ -1,0 +1,17 @@
+[Unit]
+Description=Afeng LAN Teleprompter
+
+[Service]
+Type=simple
+WorkingDirectory=%h/afeng-prompter
+EnvironmentFile=-%h/.config/afeng-prompter.env
+ExecStart=/usr/bin/python3 -IB %h/afeng-prompter/app/server.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+LimitNOFILE=128
+TimeoutStopSec=8
+
+[Install]
+WantedBy=default.target

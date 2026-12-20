@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f6f6f2">
+<title>阿峰提词器 · 编辑台</title>
+<style>__CSS__</style>
+</head>
+<body data-role="editor">
+<div class="gate" id="gate"><div><p id="error">正在连接稿库…</p>
+<p><a href="/edit">重新连接</a> · <a href="/simple">简洁提词屏</a></p>
+<noscript>编辑稿件需要开启 JavaScript。</noscript></div></div>
+<div id="studio" hidden>
+<header>
+  <h1><i class="mark"></i>阿峰提词器</h1><span class="link" id="link">连接中</span>
+  <span class="spacer"></span><button id="help">快捷键</button><button id="pair">iPad 地址</button>
+</header>
+<main>
+  <aside>
+    <div class="group"><h2>我的稿件 <small id="total"></small></h2><button id="new" class="plain">＋ 新建</button></div>
+    <input id="search" type="search" placeholder="搜索标题或正文" aria-label="搜索稿件">
+    <div id="library"></div><button id="sample" class="quiet">载入示例稿</button>
+  </aside>
+  <article>
+    <div class="group toolbar">
+      <span id="saved">新稿件</span><div class="editorSize" aria-label="编辑区字号"><button title="缩小编辑区文字" id="editDown">A−</button><button title="放大编辑区文字" id="editUp">A＋</button></div><span class="spacer"></span>
+      <button id="remove" class="quiet">删除</button><button id="copy" class="quiet">存为新稿</button><button id="save">保存</button>
+      <button id="push" class="primary">推送上屏</button>
+    </div>
+    <input id="title" maxlength="80" placeholder="稿件标题" aria-label="稿件标题" autocomplete="off" spellcheck="false">
+    <textarea id="text" spellcheck="false" maxlength="60000" aria-label="稿件正文" placeholder="在这里粘贴口播稿…&#10;&#10;保留自然段，长段按屏幕大小自动分页。"></textarea>
+    <div class="group cueTools">
+      <button id="markPause" type="button" title="可在此停顿，放得下就连着读">｜ 停顿</button>
+      <button id="markPage" type="button" title="在此处另起一页，仍属于同一段">｜｜ 换页</button>
+      <span>可选标记，提词时隐藏</span>
+    </div>
+    <div class="group foot"><span id="stats"></span><span class="spacer"></span><button id="undoSplit" class="plain" hidden>还原分段</button><label class="auto"><input type="checkbox" id="autoSplit" checked>粘贴自动分段</label><button id="split" class="plain">按句分段</button></div>
+  </article>
+  <section id="remote">
+    <div class="group"><h2>提词遥控</h2><span class="spacer"></span><span id="online"></span></div>
+    <div class="monitor">
+      <div class="group"><span class="dot"></span><b id="state"></b><span class="spacer"></span><span id="num"></span></div>
+      <h3 id="onTitle">等待推送</h3><div id="preview"></div><div id="pageDetail"></div><div id="count" hidden></div>
+    </div>
+    <div id="transport"></div><div id="tuning"></div>
+    <div class="group end"><button class="quiet" id="clear">下屏</button><a href="/read" target="_blank" rel="noopener">本机提词预览 ↗</a></div>
+  </section>
+</main>
+</div>
+<div id="pairbox" class="shade" hidden>
+  <section class="sheet">
+    <div class="group"><h2>在 iPad 打开</h2><button data-close>关闭</button></div>
+    <p>iPad 连上同一 Wi-Fi，用相机扫码。</p>
+    <canvas id="qr" aria-label="提词屏网址二维码"></canvas>
+    <p>或在 Safari 输入这个地址</p><code id="url"></code>
+    <p>简洁版无需脚本也能提词</p><code id="simpleURL"></code>
+  </section>
+</div>
+<div id="helpbox" class="shade" hidden>
+  <section class="sheet">
+    <div class="group"><h2>录制快捷键</h2><button data-close>关闭</button></div>
+    <div id="shortcuts"></div><p>点一下遥控区再用键盘。编辑文字时只接收保存快捷键。</p>
+    <h2>给长段标停顿</h2><p>普通文本直接粘贴即可。要指定停顿，把光标放在意群或标点后，点「｜ 停顿」允许在这里分页，点「｜｜ 换页」一定从这里翻到下一页。提词时会隐藏这两种全角标记。</p>
+    <p>换行才会另起一段。已有多段或带标记的稿件会保留原有分段。每屏容量按全角汉字估算，遇到句尾会提前翻页。</p>
+  </section>
+</div>
+<div id="toast" role="status" hidden></div>
+<script nonce="__NONCE__">window.afengSession='__SESSION__';</script>
+<script nonce="__NONCE__">__QR__</script>
+<script nonce="__NONCE__">__JS__</script>
+</body></html>

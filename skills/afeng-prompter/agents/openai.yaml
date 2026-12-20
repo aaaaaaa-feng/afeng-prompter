@@ -1,0 +1,4 @@
+interface:
+  display_name: "阿峰提词器"
+  short_description: "按口播语义标注停顿和换页，校对正文，按需存稿或推送到 iPad 提词屏"
+  default_prompt: "用 $afeng-prompter 把这篇口播稿按意思标好停顿和换页，核对原文，给我可直接粘贴的版本。"
